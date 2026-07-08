@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens ─────────────────────────────────────────────── */
+:root {
+  /* Brand constants (stable across themes) — DaPietro crimson & cream */
+  --brand-navy: #2a1712;
+  --brand-gold: #a51e22;
+
+  /* Light mode (default) — warm cream + crimson */
+  --bg: #fbf6ef;
+  --bg-elev: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4ece1;
+  --border: #e7dccd;
+  --border-strong: #d6c6b0;
+  --text: #241a16;
+  --text-muted: #6b5c54;
+  --text-subtle: #9a8a7f;
+  --primary: #a51e22;
+  --primary-fg: #ffffff;
+  --success: #1e9e73;
+  --danger: #c9442b;
+  --info: #3b6fd4;
+  --ring: #a51e22;
+
+  color-scheme: light;
+}
+
+.dark {
+  /* Dark mode — warm charcoal + crimson */
+  --bg: #17110f;
+  --bg-elev: #1e1613;
+  --surface: #241a16;
+  --surface-2: #2e211c;
+  --border: #3d2d26;
+  --border-strong: #513c33;
+  --text: #f6efe8;
+  --text-muted: #c3b3a8;
+  --text-subtle: #8a7a70;
+  --primary: #e5544f;
+  --primary-fg: #ffffff;
+  --success: #3fbf8f;
+  --danger: #e5654b;
+  --info: #5b8def;
+  --ring: #e5544f;
+
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Fraunces", Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-fg);
+  }
+
+  /* Custom scrollbar for the dark premium feel */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 9999px;
+    border: 2px solid var(--bg);
+  }
+}
+
+@layer components {
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface-2);
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+    animation: shimmer 1.5s infinite;
+  }
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .focus-ring {
+    outline: none;
+  }
+  .focus-ring:focus-visible {
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ring);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
